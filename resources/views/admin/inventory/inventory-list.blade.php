@@ -105,95 +105,87 @@
     <section class="content">
         <div class="container-fluid">
 
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">
-                        Product Stock Summary
-                    </h3>
-                </div>
+            {{-- PRODUCT STOCK SUMMARY --}}
+            <div class="d-flex align-items-center mb-3 mt-1">
+                <div style="width:4px;height:22px;background:#1F8A70;border-radius:3px;margin-right:10px;"></div>
+                <h5 class="mb-0 font-weight-bold" style="color:#1a1a2e;font-size:1.05rem;">Product Stock Summary</h5>
+            </div>
 
-                {{-- SUMMARY CARDS --}}
+            <div class="row mb-4">
 
-                <div class="card-body">
-                    <div class="row">
-
-                        {{-- TOTAL PRODUCTS --}}
-                        <div class="col-lg-3 col-6">
-
-                            <div class="small-box bg-info">
-
-                                <div class="inner">
-
-                                    <h3>{{ $totalProducts }}</h3>
-
-                                    <p>Total Inventory Products</p>
-
-                                </div>
-
-                                <div class="icon">
-                                    <i class="fas fa-boxes"></i>
-                                </div>
-
+                {{-- Total --}}
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="card border-0 h-100" style="border-radius:16px;box-shadow:0 2px 16px rgba(37,99,235,.13);overflow:hidden;">
+                        <div style="height:5px;background:linear-gradient(90deg,#1e40af,#2563eb);"></div>
+                        <div class="card-body d-flex align-items-center py-4 px-4" style="gap:18px;">
+                            <div style="width:62px;height:62px;min-width:62px;background:linear-gradient(135deg,#1e40af,#2563eb);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,99,235,.3);">
+                                <i class="fas fa-boxes" style="font-size:24px;color:#fff;"></i>
                             </div>
-
-                        </div>
-
-                        {{-- IN STOCK --}}
-                        <div class="col-lg-3 col-6">
-
-                            <div class="small-box bg-success">
-
-                                <div class="inner">
-
-                                    <h3>{{ $inStockProducts }}</h3>
-
-                                    <p>In Stock</p>
-
-                                </div>
-
-                                <div class="icon">
-                                    <i class="fas fa-check-circle"></i>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        {{-- LOW STOCK --}}
-                        <div class="col-lg-3 col-6">
-
-                            <div class="small-box bg-warning">
-
-                                <div class="inner">
-
-                                    <h3>{{ $lowStockProducts }}</h3>
-
-                                    <p>Low Stock</p>
-
-                                </div>
-
-                                <div class="icon">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        {{-- OUT OF STOCK --}}
-                        <div class="col-lg-3 col-6">
-                            <div class="small-box bg-danger">
-                                <div class="inner">
-                                    <h3>{{ $outOfStockProducts }}</h3>
-                                    <p>Out Of Stock</p>
-                                </div>
-                                <div class="icon">
-                                    <i class="fas fa-times-circle"></i>
-                                </div>
+                            <div>
+                                <div style="font-size:2.2rem;font-weight:800;color:#1a1a2e;line-height:1;">{{ $totalProducts }}</div>
+                                <div style="font-size:.82rem;color:#6b7280;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.4px;">Total Products</div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                {{-- In Stock --}}
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="card border-0 h-100" style="border-radius:16px;box-shadow:0 2px 16px rgba(31,138,112,.13);overflow:hidden;">
+                        <div style="height:5px;background:linear-gradient(90deg,#1F8A70,#059669);"></div>
+                        <div class="card-body d-flex align-items-center py-4 px-4" style="gap:18px;">
+                            <div style="width:62px;height:62px;min-width:62px;background:linear-gradient(135deg,#1F8A70,#059669);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(31,138,112,.3);">
+                                <i class="fas fa-check-circle" style="font-size:24px;color:#fff;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:2.2rem;font-weight:800;color:#1a1a2e;line-height:1;">{{ $inStockProducts }}</div>
+                                <div style="font-size:.82rem;color:#6b7280;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.4px;">In Stock</div>
+                                <span style="font-size:.78rem;color:#1F8A70;font-weight:500;">
+                                    <i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle;"></i> Available
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Low Stock --}}
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="card border-0 h-100" style="border-radius:16px;box-shadow:0 2px 16px rgba(217,119,6,.13);overflow:hidden;">
+                        <div style="height:5px;background:linear-gradient(90deg,#d97706,#f59e0b);"></div>
+                        <div class="card-body d-flex align-items-center py-4 px-4" style="gap:18px;">
+                            <div style="width:62px;height:62px;min-width:62px;background:linear-gradient(135deg,#d97706,#f59e0b);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(217,119,6,.3);">
+                                <i class="fas fa-exclamation-triangle" style="font-size:24px;color:#fff;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:2.2rem;font-weight:800;color:#1a1a2e;line-height:1;">{{ $lowStockProducts }}</div>
+                                <div style="font-size:.82rem;color:#6b7280;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.4px;">Low Stock</div>
+                                <span style="font-size:.78rem;color:#d97706;font-weight:500;">
+                                    <i class="fas fa-exclamation-circle" style="font-size:.65rem;"></i> Needs restock
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Out of Stock --}}
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="card border-0 h-100" style="border-radius:16px;box-shadow:0 2px 16px rgba(220,38,38,.13);overflow:hidden;">
+                        <div style="height:5px;background:linear-gradient(90deg,#dc2626,#ef4444);"></div>
+                        <div class="card-body d-flex align-items-center py-4 px-4" style="gap:18px;">
+                            <div style="width:62px;height:62px;min-width:62px;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(220,38,38,.3);">
+                                <i class="fas fa-times-circle" style="font-size:24px;color:#fff;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:2.2rem;font-weight:800;color:#1a1a2e;line-height:1;">{{ $outOfStockProducts }}</div>
+                                <div style="font-size:.82rem;color:#6b7280;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.4px;">Out of Stock</div>
+                                <span style="font-size:.78rem;color:#dc2626;font-weight:500;">
+                                    <i class="fas fa-times-circle" style="font-size:.65rem;"></i> Action needed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
 

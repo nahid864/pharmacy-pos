@@ -201,14 +201,14 @@
 
         @if($sale->discount_amount > 0)
         <div class="total-row">
-            <span class="dim">Discount@if($sale->discount_type === 'percent') ({{ $sale->discount_value }}%)@endif</span>
+            <span class="dim">Discount{{ $sale->discount_type === 'percent' ? ' ('.$sale->discount_value.'%)' : '' }}</span>
             <span style="color:#c0392b">- ৳ {{ number_format($sale->discount_amount, 2) }}</span>
         </div>
         @endif
 
         @if($sale->commission_amount > 0)
         <div class="total-row">
-            <span class="dim">Commission@if($sale->commission_type === 'percent') ({{ $sale->commission_value }}%)@endif</span>
+            <span class="dim">Commission{{ $sale->commission_type === 'percent' ? ' ('.$sale->commission_value.'%)' : '' }}</span>
             <span style="color:#c0392b">- ৳ {{ number_format($sale->commission_amount, 2) }}</span>
         </div>
         @endif

@@ -101,6 +101,7 @@ Route::middleware(['role:admin|manager|cashier'])
         Route::get('/sales', [ShopSaleController::class, 'index'])->name('sales.index');
         Route::get('/sales/create', [ShopSaleController::class, 'create'])->name('sales.create');
         Route::get('/sales/search-products', [ShopSaleController::class, 'searchProducts'])->name('sales.search');
+        Route::get('/sales/products-by-category', [ShopSaleController::class, 'productsByCategory'])->name('sales.products-by-category');
         Route::post('/sales', [ShopSaleController::class, 'store'])->name('sales.store');
         Route::get('/sales/{id}', [ShopSaleController::class, 'show'])->name('sales.show');
         Route::get('/sales/{id}/invoice', [ShopSaleController::class, 'invoice'])->name('sales.invoice');

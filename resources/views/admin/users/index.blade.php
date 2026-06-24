@@ -46,90 +46,66 @@
 
                         </div>
                         {{-- USER DASHBOARD CARDS --}}
-                        <div class="row mb-4">
+                        <div class="row mb-4 px-2 pt-3">
 
                             {{-- TOTAL USERS --}}
-                            <div class="col-lg-3 col-6">
-
-                                <div class="small-box bg-info">
-
-                                    <div class="inner">
-
-                                        <h3>{{ $totalUsers }}</h3>
-
-                                        <p>Total Users</p>
-
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div style="background:linear-gradient(135deg,#1e40af,#2563eb);border-radius:14px;padding:20px 18px;color:#fff;box-shadow:0 4px 18px rgba(37,99,235,.3);transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div style="font-size:2rem;font-weight:800;line-height:1;">{{ $totalUsers }}</div>
+                                            <div style="font-size:.8rem;opacity:.85;margin-top:4px;font-weight:500;">Total Users</div>
+                                        </div>
+                                        <div style="width:48px;height:48px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                                            <i class="fas fa-users" style="font-size:20px;"></i>
+                                        </div>
                                     </div>
-
-                                    <div class="icon">
-                                        <i class="fas fa-users"></i>
-                                    </div>
-
                                 </div>
-
                             </div>
 
                             {{-- ACTIVE USERS --}}
-                            <div class="col-lg-3 col-6">
-
-                                <div class="small-box bg-success">
-
-                                    <div class="inner">
-
-                                        <h3>{{ $activeUsers }}</h3>
-
-                                        <p>Active Users</p>
-
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div style="background:linear-gradient(135deg,#064e3b,#1F8A70);border-radius:14px;padding:20px 18px;color:#fff;box-shadow:0 4px 18px rgba(31,138,112,.3);transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div style="font-size:2rem;font-weight:800;line-height:1;">{{ $activeUsers }}</div>
+                                            <div style="font-size:.8rem;opacity:.85;margin-top:4px;font-weight:500;">Active Users</div>
+                                        </div>
+                                        <div style="width:48px;height:48px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                                            <i class="fas fa-user-check" style="font-size:20px;"></i>
+                                        </div>
                                     </div>
-
-                                    <div class="icon">
-                                        <i class="fas fa-user-check"></i>
-                                    </div>
-
                                 </div>
-
                             </div>
 
                             {{-- INACTIVE USERS --}}
-                            <div class="col-lg-3 col-6">
-
-                                <div class="small-box bg-danger">
-
-                                    <div class="inner">
-
-                                        <h3>{{ $inactiveUsers }}</h3>
-
-                                        <p>Inactive Users</p>
-
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div style="background:linear-gradient(135deg,#7f1d1d,#dc2626);border-radius:14px;padding:20px 18px;color:#fff;box-shadow:0 4px 18px rgba(220,38,38,.3);transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div style="font-size:2rem;font-weight:800;line-height:1;">{{ $inactiveUsers }}</div>
+                                            <div style="font-size:.8rem;opacity:.85;margin-top:4px;font-weight:500;">Inactive Users</div>
+                                        </div>
+                                        <div style="width:48px;height:48px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                                            <i class="fas fa-user-times" style="font-size:20px;"></i>
+                                        </div>
                                     </div>
-
-                                    <div class="icon">
-                                        <i class="fas fa-user-times"></i>
-                                    </div>
-
                                 </div>
-
                             </div>
 
                             {{-- CUSTOMERS --}}
-                            <div class="col-lg-3 col-6">
-
-                                <div class="small-box bg-warning">
-
-                                    <div class="inner">
-
-                                        <h3>{{ $customerUsers }}</h3>
-
-                                        <p>Customers</p>
-
+                            <div class="col-lg-3 col-6 mb-3">
+                                <div style="background:linear-gradient(135deg,#78350f,#d97706);border-radius:14px;padding:20px 18px;color:#fff;box-shadow:0 4px 18px rgba(217,119,6,.3);transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <div style="font-size:2rem;font-weight:800;line-height:1;">{{ $customerUsers }}</div>
+                                            <div style="font-size:.8rem;opacity:.85;margin-top:4px;font-weight:500;">Customers</div>
+                                        </div>
+                                        <div style="width:48px;height:48px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                                            <i class="fas fa-user-tag" style="font-size:20px;"></i>
+                                        </div>
                                     </div>
-
-                                    <div class="icon">
-                                        <i class="fas fa-user-tag"></i>
-                                    </div>
-
                                 </div>
-
                             </div>
 
                         </div>

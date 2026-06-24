@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\ShopSale;
 use App\Models\ShopSaleItem;
@@ -41,7 +42,27 @@ class ShopSaleController extends Controller
 
     public function create()
     {
-        return view('admin.sales.create');
+        $categories = Category::orderBy('name')->get(['id', 'name']);
+        return view('admin.sales.create', compact('categories'));
+    }
+
+    public function productsByCategory(Request $request)
+    {
+        $categoryId = $request->category_id;
+
+        $products = Product::where('stock_quantity', '>', 0)
+            ->where('category_id', $categoryId)
+            ->orderBy('name')
+            ->limit(60)
+            ->get(['id', 'name', 'sku', 'sale_price', 'stock_quantity']);
+
+        return response()->json($products->map(fn ($p) => [
+            'id'             => $p->id,
+            'name'           => $p->name,
+            'sku'            => $p->sku,
+            'sale_price'     => (float) $p->sale_price,
+            'stock_quantity' => (int) $p->stock_quantity,
+        ]));
     }
 
     public function searchProducts(Request $request)
